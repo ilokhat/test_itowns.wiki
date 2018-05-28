@@ -1,4 +1,4 @@
-Le but est d'organiser un projet basé sur **itowns**, comme un dépôt git, dont une branche contient le code source d'itowns, et la branche master contient le code source du projet.
+Le but est d'organiser un projet basé sur **itowns**, comme un dépôt git dont une branche contient le code source d'itowns, et la branche master contient le code source du projet.
 
 On va supposer qu'on a déjà crée un dépôt sur github appelé `monProjetItowns`, qui est donc vide à ce stade, son url est du type https://github.com/johndoe/monProjetItowns.git
 
