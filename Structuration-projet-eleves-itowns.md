@@ -1,6 +1,58 @@
-Le but est d'organiser un projet basé sur **itowns**, comme un dépôt git dont une branche contient le code source d'itowns, et la branche master contient le code source du projet.
+Dans tout ce qui suit, on va supposer qu'un dépôt est déjà crée sur GitHub, par exemple `monProjetItowns`. Il est vide à ce stade et son URL est du type https://github.com/johndoe/monProjetItowns.git
 
-On va supposer qu'on a déjà crée un dépôt sur github appelé `monProjetItowns`, qui est donc vide à ce stade, son url est du type https://github.com/johndoe/monProjetItowns.git
+Une connaissance basique de Git/GitHub est requise (dépôts, branches).
+
+Exemple de [tutoriels](https://www.atlassian.com/git/tutorials/what-is-version-control).
+
+On va voir trois manières de structurer un projet.
+
+## Le plus simple
+Le projet n'a pas besoin de modifier *itowns*, et ne fait que l'utiliser : on peut inclure une release d'itowns directement dans le code source de la page (téléchargeable [ici](https://github.com/iTowns/itowns/releases/)), et il n'y a pas besoin de "tooling" supplémentaire pour le faire fonctionner. 
+On l'organise alors comme un projet HTML classique, par exemple : 
+
+**Image**
+
+avec le fichier HTML ressemblant typiquement à : 
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Simplest</title>
+    <link rel="stylesheet" type="text/css" href="styles/style.css">
+    <style type="text/css">
+    </style>
+    <script src="scripts/itowns.js"></script>
+</head>
+
+<body>
+    <div id="viewerDiv"></div>
+    <script type="text/javascript">
+        let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 25000000 };
+        let viewerDiv = document.getElementById('viewerDiv');
+        let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+
+
+        let promises = [];
+        itowns.Fetcher.json('./layers/JSONLayers/DARK.json').then(function (result) {
+            return globeView.addLayer(result);
+        });
+
+        globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, () => {
+            Promise.all(promises).then(function () {
+                console.log("loading layers done - el maracana")
+            })
+        });
+
+    </script>
+</body>
+
+</html>
+```
+
+## Un peu plus sophistiqué
+
+Le but est d'organiser un projet basé sur **itowns**, comme un dépôt git dont une branche contient le code source d'itowns, et la branche master contient le code source du projet.
 
 Une manière de faire est la suivante : 
 * On clone itowns dans le répertoire du futur projet
